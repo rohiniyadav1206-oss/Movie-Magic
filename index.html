@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090a0d">
+  <title>Movie Magic — Book Your Movie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <button class="menu-button" id="sidebarToggle" type="button" aria-label="Open navigation menu" aria-controls="sidePanel" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <a class="brand" href="#" aria-label="Movie Magic home">
+      <span class="brand-mark">M</span>
+      <span>MOVIE MAGIC</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a class="active" href="#movies">Movies</a>
+      <a href="#theatres">Theatres</a>
+      <a href="#experience">Experiences</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="city-button" id="cityButton" type="button" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-12A7 7 0 1 0 5 9c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        <span id="cityLabel">Bengaluru</span>
+      </button>
+      <button class="icon-button" id="searchToggle" type="button" aria-label="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+      </button>
+      <button class="profile-button" id="profileButton" type="button" aria-label="Open account">A</button>
+    </div>
+  </header>
+
+  <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Close navigation menu" hidden></button>
+  <aside class="side-panel" id="sidePanel" aria-label="Side navigation" aria-hidden="true" inert>
+    <div class="side-panel-header">
+      <a class="brand" href="#top" aria-label="Movie Magic home">
+        <span class="brand-mark">M</span>
+        <span>MOVIE MAGIC</span>
+      </a>
+      <button class="side-panel-close" id="sidebarClose" type="button" aria-label="Close navigation menu">×</button>
+    </div>
+    <div class="side-account">
+      <span class="side-avatar" id="sideAvatar">G</span>
+      <div>
+        <strong id="sideAccountName">Guest</strong>
+        <span id="sideAccountEmail">Sign in to your account</span>
+      </div>
+    </div>
+    <p class="side-label">Explore</p>
+    <nav class="side-links" aria-label="Sidebar navigation">
+      <a href="#movies">Movies</a>
+      <a href="#theatres">Theatres</a>
+      <a href="#experience">Experiences</a>
+    </nav>
+    <div class="side-panel-footer">
+      <p class="side-booking-status" id="sideBookingStatus">No confirmed bookings</p>
+      <button class="side-ticket-button" id="sideTicketsButton" type="button" hidden>My tickets</button>
+      <button class="side-booking-cancel" id="sideBookingCancel" type="button" disabled>Cancel booking</button>
+      <button class="side-account-action" id="sidebarSignIn" type="button">Sign in</button>
+      <button class="side-logout" id="logoutButton" type="button" hidden>Log out</button>
+      <button class="side-cancel" id="sidebarCancel" type="button">Cancel</button>
+    </div>
+  </aside>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-backdrop"></div>
+      <div class="hero-content">
+        <div class="eyebrow"><span></span> Now showing</div>
+        <h1>VRUSHA<br>KARMA</h1>
+        <p class="meta">2026 <i></i> Action, Fantasy <i></i> 2h 18m <span>U/A</span></p>
+        <p class="hero-copy">An ancient warrior rises from the ashes to protect a kingdom where legends are reborn and every choice carries a curse.</p>
+        <div class="hero-actions">
+          <button class="primary-button" type="button" data-book="vrushakarma">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg>
+            Book tickets
+          </button>
+          <button class="trailer-button" type="button" id="trailerButton">
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg></span>
+            Watch trailer
+          </button>
+        </div>
+      </div>
+      <div class="hero-index"><span>01</span><div><b></b></div><span>05</span></div>
+    </section>
+
+    <section class="movies-section" id="movies">
+      <div class="section-heading">
+        <div>
+          <p class="kicker">Explore</p>
+          <h2>Now showing</h2>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Movie status">
+          <button class="tab active" type="button" data-status="now">Now showing</button>
+          <button class="tab" type="button" data-status="soon">Coming soon</button>
+        </div>
+      </div>
+
+      <div class="filters">
+        <label class="search-field" id="searchField">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+          <input id="movieSearch" type="search" placeholder="Search movies" autocomplete="off">
+        </label>
+        <select id="genreFilter" aria-label="Filter by genre">
+          <option value="">All genres</option>
+          <option>Action</option>
+          <option>Drama</option>
+          <option>Romance</option>
+          <option>Sci-Fi</option>
+          <option>Crime</option>
+        </select>
+        <select id="languageFilter" aria-label="Filter by language">
+          <option value="">All languages</option>
+          <option>Kannada</option>
+          <option>Tamil</option>
+          <option>Telugu</option>
+          <option>Hindi</option>
+          <option>English</option>
+        </select>
+      </div>
+
+      <div class="movie-grid" id="movieGrid"></div>
+    </section>
+
+    <section class="experience" id="experience">
+      <div class="experience-copy">
+        <p class="kicker">The Movie Magic experience</p>
+        <h2>Every seat.<br><em>Every detail.</em></h2>
+        <p>Immersive sound, brilliant visuals and a seat ready when you arrive.</p>
+      </div>
+      <div class="experience-cards">
+        <article><span>01</span><strong>Crystal clear</strong><p>Dolby Atmos surround audio</p></article>
+        <article><span>02</span><strong>Ultra large format</strong><p>Floor-to-ceiling IMAX screens</p></article>
+        <article><span>03</span><strong>Ultimate comfort</strong><p>Premium recliners and spacious seating</p></article>
+      </div>
+    </section>
+
+    <section class="theatres" id="theatres">
+      <p class="kicker">Find a theatre</p>
+      <h2>Cinemas near you</h2>
+      <div class="theatre-list" id="theatreList"></div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="#top"><span class="brand-mark">M</span><span>MOVIE MAGIC</span></a>
+    <p>© 2026 Movie Magic. Built for the big screen.</p>
+  </footer>
+
+  <dialog class="modal" id="bookingModal">
+    <button class="modal-close" type="button" data-close aria-label="Close">×</button>
+    <div class="modal-inner">
+      <div class="booking-header">
+        <p class="kicker">Secure checkout</p>
+        <h2 id="bookingTitle">Book tickets</h2>
+      </div>
+      <div class="booking-layout">
+        <div>
+          <label class="booking-label">Select a date</label>
+          <div class="date-row" id="dateRow"></div>
+          <label class="booking-label">Select a showtime</label>
+          <div class="time-row" id="timeRow">
+            <button type="button" data-time="10:30">10:30</button>
+            <button class="active" type="button" data-time="14:00">14:00</button>
+            <button type="button" data-time="18:15">18:15</button>
+            <button type="button" data-time="21:30">21:30</button>
+          </div>
+          <label class="booking-label">Choose seats</label>
+          <div class="screen">SCREEN</div>
+          <div class="seat-map" id="seatMap"></div>
+          <div class="seat-legend"><span><i class="available"></i>Available</span><span><i class="selected"></i>Selected</span><span><i class="booked"></i>Booked</span></div>
+        </div>
+        <aside class="booking-summary">
+          <p>Booking summary</p>
+          <h3 id="summaryTitle">Vrushakarma</h3>
+          <div class="summary-line"><span>Theatre</span><strong>PVR Orion</strong></div>
+          <div class="summary-line"><span>Show</span><strong id="summaryTime">14:00</strong></div>
+          <div class="summary-line"><span>Seats</span><strong id="summarySeats">None</strong></div>
+          <label class="booking-label payment-label" for="paymentMethod">Payment method</label>
+          <select class="payment-select" id="paymentMethod">
+            <option value="upi">UPI</option>
+            <option value="card">Credit / debit card</option>
+            <option value="netbanking">Net banking</option>
+            <option value="wallet">Wallet</option>
+          </select>
+          <p class="payment-note">Demo checkout only — no real payment is processed.</p>
+          <div class="summary-line"><span>Pay with</span><strong id="summaryPayment">UPI</strong></div>
+          <div class="summary-total"><span>Total</span><strong id="summaryTotal">₹0</strong></div>
+          <button class="primary-button checkout-button" id="checkoutButton" type="button" disabled>Continue to payment</button>
+          <button class="cancel-button" id="cancelBookingButton" type="button">Cancel booking</button>
+        </aside>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="modal small-modal" id="cityModal">
+    <button class="modal-close" type="button" data-close aria-label="Close">×</button>
+    <div class="small-modal-content">
+      <p class="kicker">Choose location</p>
+      <h2>Select your city</h2>
+      <div class="city-grid">
+        <button type="button" data-city="Bengaluru">Bengaluru</button>
+        <button type="button" data-city="Mumbai">Mumbai</button>
+        <button type="button" data-city="Chennai">Chennai</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="modal small-modal ticket-modal" id="ticketModal">
+    <button class="modal-close" type="button" data-close aria-label="Close">×</button>
+    <div class="ticket-modal-content">
+      <p class="kicker">Movie Magic ticket</p>
+      <h2 id="ticketTitle">Your ticket</h2>
+      <p class="ticket-reference" id="ticketReference"></p>
+      <div class="ticket-details">
+        <div><span>Theatre</span><strong id="ticketTheatre"></strong></div>
+        <div><span>Date</span><strong id="ticketDate"></strong></div>
+        <div><span>Showtime</span><strong id="ticketTime"></strong></div>
+        <div><span>Seats</span><strong id="ticketSeats"></strong></div>
+        <div><span>Payment method</span><strong id="ticketPayment"></strong></div>
+      </div>
+      <p class="ticket-note">Demo ticket only. No real payment is processed on this page.</p>
+    </div>
+  </dialog>
+
+  <dialog class="modal login-modal" id="loginModal">
+    <button class="modal-close" type="button" data-close aria-label="Close">×</button>
+    <div class="login-layout">
+      <div class="login-art">
+        <a class="brand login-brand" href="#top">
+          <span class="brand-mark">M</span>
+          <span>MOVIE MAGIC</span>
+        </a>
+        <article class="premiere-card" aria-label="Upcoming movie premiere">
+          <div class="premiere-topline">
+            <span class="premiere-label">Movie premiere</span>
+            <span class="premiere-date">25 Dec</span>
+          </div>
+          <h3>Vrushakarma</h3>
+          <p>PVR Orion · Bengaluru</p>
+          <button type="button" id="premiereButton">Reserve premiere pass <span>→</span></button>
+        </article>
+        <div class="login-art-copy">
+          <p class="kicker">Your front-row experience</p>
+          <h2>Book the moment.<br><em>Own the memory.</em></h2>
+        </div>
+      </div>
+      <div class="login-panel">
+        <p class="kicker" id="loginKicker">Welcome back</p>
+        <h2 id="loginTitle">Sign in</h2>
+        <p class="login-subtitle" id="loginSubtitle">Sign in to manage bookings and find your next favourite film.</p>
+
+        <form id="loginForm">
+          <label class="login-field" id="nameField" hidden>
+            <span>Full name</span>
+            <input id="loginName" type="text" placeholder="Your name" autocomplete="name" minlength="2">
+          </label>
+          <label class="login-field">
+            <span>Email address</span>
+            <input id="loginEmail" type="email" placeholder="you@example.com" autocomplete="email" required>
+          </label>
+          <label class="login-field">
+            <span>Password</span>
+            <div class="password-wrap">
+              <input id="loginPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required minlength="6">
+              <button type="button" id="togglePassword" aria-label="Show password">Show</button>
+            </div>
+          </label>
+          <label class="login-field" id="confirmPasswordField" hidden>
+            <span>Confirm password</span>
+            <input id="confirmPassword" type="password" placeholder="Re-enter your password" autocomplete="new-password" minlength="8">
+          </label>
+          <div class="login-options" id="loginOptions">
+            <label><input type="checkbox" checked> <span>Keep me signed in</span></label>
+            <button type="button" id="forgotPassword">Forgot password?</button>
+          </div>
+          <button class="primary-button login-submit" id="loginSubmit" type="submit">Sign in</button>
+          <p class="form-message" id="loginMessage" role="status"></p>
+        </form>
+
+        <div class="login-divider" id="loginDivider"><span>or continue with</span></div>
+        <button class="google-button" type="button" id="googleLogin">
+          <span>G</span>
+          Continue with Google
+        </button>
+        <p class="signup-text" id="signupPrompt">New to Movie Magic? <button type="button" id="createAccount">Create an account</button></p>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
